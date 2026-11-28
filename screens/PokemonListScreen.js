@@ -1,15 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
-import PokemonCard from "../components/PokemonCard";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
 import { getPokemonList } from "../services/pokemonService";
-
+import {SPRITES_BASE_URL} from "../constants/api";
 const loadPokemon = useCallback(async () => {
   setLoading(true);
   setError("");
