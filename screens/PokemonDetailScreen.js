@@ -7,6 +7,8 @@ import {
   Text,
   View,
 } from "react-native";
+import { getPokemonDetail } from "../services/pokemonService";
+
 export default function PokemonDetailScreen({ route }) {
   const { name } = route.params;
   const [pokemon, setPokemon] = useState(null);
@@ -16,11 +18,7 @@ export default function PokemonDetailScreen({ route }) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch(
-        `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`,
-      );
-      if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
-      const json = await response.json();
+      const json = await getPokemonDetail(name);
       setPokemon(json);
     } catch (e) {
       setPokemon(null);
