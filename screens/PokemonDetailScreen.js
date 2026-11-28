@@ -16,17 +16,17 @@ export default function PokemonDetailScreen({ route }) {
   const [error, setError] = useState("");
   const loadDetail = useCallback(async () => {
     setLoading(true);
-    setError('');
+    setError("");
     try {
-    const json = await getPokemonDetail(name);
-    setPokemon(json);
+      const json = await getPokemonDetail(name);
+      setPokemon(json);
     } catch (e) {
-    setPokemon(null);
-    setError(`No se pudo cargar: ${e.message}`);
+      setPokemon(null);
+      setError(`No se pudo cargar: ${e.message}`);
     } finally {
-    setLoading(false);
+      setLoading(false);
     }
-    }, [name]);
+  }, [name]);
   useEffect(() => {
     loadDetail();
   }, [loadDetail]);
