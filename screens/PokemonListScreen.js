@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import PokemonCard from "./components/PokemonCard";
+import PokemonCard from "../components/PokemonCard";
 import {
   ActivityIndicator,
   FlatList,
