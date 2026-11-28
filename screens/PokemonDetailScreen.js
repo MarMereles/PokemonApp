@@ -7,6 +7,8 @@ import {
   Text,
   View,
 } from "react-native";
+import { getPokemonDetail } from "../services/pokemonService";
+
 export default function PokemonDetailScreen({ route }) {
   const { name } = route.params;
   const [pokemon, setPokemon] = useState(null);
@@ -14,21 +16,17 @@ export default function PokemonDetailScreen({ route }) {
   const [error, setError] = useState("");
   const loadDetail = useCallback(async () => {
     setLoading(true);
-    setError("");
+    setError('');
     try {
-      const response = await fetch(
-        `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`,
-      );
-      if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
-      const json = await response.json();
-      setPokemon(json);
+    const json = await getPokemonDetail(name);
+    setPokemon(json);
     } catch (e) {
-      setPokemon(null);
-      setError(`No se pudo cargar: ${e.message}`);
+    setPokemon(null);
+    setError(`No se pudo cargar: ${e.message}`);
     } finally {
-      setLoading(false);
+    setLoading(false);
     }
-  }, [name]);
+    }, [name]);
   useEffect(() => {
     loadDetail();
   }, [loadDetail]);
