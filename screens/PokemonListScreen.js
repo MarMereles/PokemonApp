@@ -1,9 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
-
+import PokemonCard from "./components/PokemonCard";
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -65,26 +64,15 @@ export default function PokemonListScreen({ navigation }) {
       }
       renderItem={({ item }) => {
         const id = getPokemonId(item.url);
-        return (
-          <Pressable
-            style={styles.row}
-            onPress={() =>
-              navigation.navigate("PokemonDetail", {
-                name: item.name,
-              })
-            }
-          >
-            <Image
-              style={styles.sprite}
-              source={{
-                uri: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
-              }}
-            />
-            <Text style={styles.name}>
-              {item.name.charAt(0).toUpperCase() + item.name.slice(1)}
-            </Text>
-          </Pressable>
-        );
+        const base =
+          "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
+
+          return(
+            <PokemonCard name={item.name} spriteUrl={`${base}/${id}.png`}
+            onPress={()=> navigation.navigate ('PokemonDetail', {
+              name:item.name,
+            })} />
+          );
       }}
     />
   );
@@ -97,17 +85,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#f2f2f2",
     padding: 20,
   },
-  row: {
-    height: 60,
-    flexDirection: "row",
-    alignItems: "center",
-    borderBottomWidth: 1,
-    borderBottomColor: "#eeeeee",
-    backgroundColor: "#fff",
-    paddingHorizontal: 16,
-  },
-  sprite: { width: 44, height: 44, marginRight: 18 },
-  name: { fontSize: 16, fontWeight: "bold", color: "#111" },
   error: { color: "#c62828", textAlign: "center", marginBottom: 12 },
   button: {
     backgroundColor: "#2196f3",
